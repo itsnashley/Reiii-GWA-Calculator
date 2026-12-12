@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GWA calculator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><h1>My grades</h1></header>
+<main>
+<div class="stats" aria-live="polite">
+<div>GWA<strong id="gwa">—</strong></div>
+<div>Total units<strong id="units">0</strong></div>
+<div>Graded subjects<strong id="graded">0 / 0</strong></div>
+</div>
+<p id="info"></p>
+<section id="shot" hidden>
+<h2>Read from a screenshot</h2>
+<p>Choose or paste (Ctrl+V) your report of grades. It is read on your own device (internet is needed to load the reader) and replaces the list below. Check the results against your copy.</p>
+<p id="tip"><strong>Tip:</strong> if you are on a phone, switch your browser to <strong>Desktop site</strong> before taking the screenshot. Make sure to <strong>zoom in on the report card only</strong>.</p>
+<input type="file" id="file" accept="image/*">
+<p id="status" role="status"></p>
+</section>
+<section id="subjects">
+<h2>Subjects</h2>
+<p>Leave the grade blank if it isn’t out yet. Untick a subject to leave it out, such as PATHFit or NSTP if your school excludes them.</p>
+<div class="row head"><span></span><span>Subject</span><span>Units</span><span>Grade</span><span></span></div>
+<div id="rows"></div>
+<datalist id="units-list"><option value="1"><option value="2"><option value="3"><option value="4"><option value="5"><option value="6"><option value="—" label="clear"></datalist>
+<datalist id="grade-list"><option value="1.00"><option value="1.25"><option value="1.50"><option value="1.75"><option value="2.00"><option value="2.25"><option value="2.50"><option value="2.75"><option value="3.00"><option value="4.00"><option value="5.00"><option value="—" label="clear"></datalist>
+<button id="add" class="main">+ Add subject</button> <button id="clear">Clear all</button> <button id="sample">Load my report card</button>
+</section>
+<section id="goal">
+<h2>Target GWA</h2>
+<label>I want at least <input id="target" type="number" step="0.05" min="1" max="5" style="width:100px"></label>
+<p id="need"></p>
+</section>
+</main>
+<div id="pop" role="dialog" aria-modal="true" aria-live="polite" hidden><div class="box"><div class="spin"></div><p id="popmsg"></p><p id="popnote" hidden></p><button id="popbtn" class="main" disabled>Wait</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
